@@ -22,14 +22,14 @@ Raw data: [`docs/benchmarks/raw/aws/`](./raw/aws/). Harness:
 
 | question | answer |
 |---|---|
-| Do 1-second blocks hold across continents? | **Not quite: blocks are ~1.2 s.** Idle p50 **1.22 s** (single machine: 1.00 s); under load up to 500 tps p50 **1.28–1.33 s**, p95 ≤ 1.53 s. The extra ~0.4 s is two voting round-trips to the third-closest validator (§4). |
+| Do 1-second blocks hold across continents? | **Not quite: blocks are ~1.2 s.** Idle p50 **1.22 s** (single machine: 1.00 s); under load up to 500 tps p50 **1.28–1.33 s**, p95 ≤ 1.53 s. The extra ~0.2–0.3 s is network distance: the proposal and two vote steps each wait for 3 of the 4 validators, i.e. each node's second-closest peer (§4). |
 | Does consensus stay healthy? | **Yes.** 600 blocks, **0** extra rounds at any load up to 500 tps, all 4 validators in sync at the end, each proposing an equal share (87–90 of 355 blocks under load). The only 2 extra rounds of the run were at 1,000 tps, past the knee, and the chain recovered by itself. |
 | Throughput with every transaction included | **436.6 tps** (500-tps run, 15,000 / 15,000 mined, p95 finality 2.1 s) — up from ~186 tps on the single box, because each validator now has 2 dedicated vCPUs instead of sharing 4 with three others. |
 | Sponsored-lane cap (50%) | **0.5000** max share per block over 2,408 sponsored txs, recomputed from the chain. |
 | Fee floor | **0 / 9,000** below-floor txs admitted. |
 | Gas-burn conservation | **61,469** txs: supply burned **== fees paid, to the wei** (7.413912995319473 CREDIT). |
 | Load that halted the chain before (sponsored lane, 9b180e3) | **No halt**, no extra rounds, blocks p95 1.40 s. |
-| Known issue reproduced | **F-4** (mempool accepts more than it can mine past the knee): at 1,000 tps, 28,136 accepted, 7,907 mined in the window; settle-300 left 438 of 9,000 accepted txs unmined. Unchanged by geography; still open. |
+| Known issue reproduced | **F-4** (mempool accepts more than it can mine past the knee): at 1,000 tps, 28,136 accepted, 7,907 mined in the window; in settle-300, 438 of 9,000 accepted txs were not mined within the run's measurement window. Unchanged by geography; still open. |
 | Cost | 2.50 instance-hours across two launches, **≈ $0.35 upper bound** (§6). |
 
 **What to claim publicly:** "~1.2-second blocks and ~1.3 s median finality with
@@ -137,7 +137,8 @@ setting.
   Recommendation: publish 1.2 s, and test `timeout_commit = 600ms` on the next
   run.
 - **M-2 — no consensus degradation from distance at ≤ 500 tps.** Zero extra
-  rounds in 600 blocks; round-robin proposer share even; block p95 ≤ 1.53 s.
+  rounds in the 545 blocks outside the 1,000-tps run (the only 2 were heights
+  576 and 578, inside it); proposer share even; block p95 ≤ 1.53 s.
 - **M-3 — throughput knee moved from ~250 tps to between 500 and 1,000 tps**
   with 2 dedicated vCPUs per validator. Block execution is still CPU-bound
   (1,904-tx block in 5.9 s); larger instances should move it further.

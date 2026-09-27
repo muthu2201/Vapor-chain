@@ -25,7 +25,7 @@ deviations from the original blueprint are called out explicitly at the end.
 | One-signature checkout | EIP-7702 upgrades the user's own EOA in the same UserOp that pays; ERC-4337 v0.8 bundler + ERC-7677 sponsor |
 | Sub-cent fees that stay 1% even on tiny amounts | integer fee math with a micro-threshold + tabs (aggregated micro-payments) |
 | Apps earn from their volume and sponsor gas from it | `x/settle` revenue split + `x/apps` per-epoch quota |
-| Cheap, fast, consumer-scale | PoA validators, ~1s blocks, 40M block gas, opt-in Block-STM |
+| Cheap, fast, consumer-scale | PoA validators, ~1 s blocks (~1.2 s with validators on four continents, [multi-region](./docs/benchmarks/multi-region.md)), 40M block gas, opt-in Block-STM |
 | Free resources must be bounded | sponsored-lane cap (50% of block gas), per-epoch app quota, per-sender caps, fee floor |
 | Money can never be silently lost | single module account + ledger invariants that auto-pause on breach |
 

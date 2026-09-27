@@ -336,6 +336,9 @@ def cmd_down():
         log("deleted bucket", b)
     hours = {}
     for name, inst in st.get("instances", {}).items():
+        if not inst.get("launched"):  # `up` failed before this machine reported; nothing to bill-estimate
+            hours[name] = None
+            continue
         t0 = datetime.fromisoformat(inst["launched"])
         t1 = datetime.strptime(ended[name], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) if ended.get(name) else datetime.now(timezone.utc)
         hours[name] = round((t1 - t0).total_seconds() / 3600, 3)
@@ -343,7 +346,7 @@ def cmd_down():
     st["instance_hours"] = hours
     st["instances_done"] = st.pop("instances")
     save_state(st)
-    print(json.dumps({"instance_hours": hours, "total_instance_hours": round(sum(hours.values()), 3)}, indent=2))
+    print(json.dumps({"instance_hours": hours, "total_instance_hours": round(sum(h for h in hours.values() if h), 3)}, indent=2))
 
 
 if __name__ == "__main__":
