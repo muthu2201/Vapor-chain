@@ -18,12 +18,16 @@ ACC="${2:-200}"
 BIN="${BIN:-$ROOT/chain/build/vaporchaind}"
 NET_DIR="${NET_DIR:-$ROOT/.localnet}"
 LOADGEN="$ROOT/tools/loadgen/bin/loadgen"
-REST=http://127.0.0.1:1317
-COMET=http://127.0.0.1:26657
-RPCS=http://127.0.0.1:8545,http://127.0.0.1:8555,http://127.0.0.1:8565,http://127.0.0.1:8575
+# endpoints default to the localnet; override to drive a remote network
+# (scripts/bench/aws/ runs this against validators in four regions)
+REST="${REST:-http://127.0.0.1:1317}"
+COMET="${COMET:-http://127.0.0.1:26657}"
+RPCS="${RPCS:-http://127.0.0.1:8545,http://127.0.0.1:8555,http://127.0.0.1:8565,http://127.0.0.1:8575}"
+EVM="${RPCS%%,*}"
 PREFIX="${PREFIX:-r7}"
-USDC=$(jq -r .tusdc "$NET_DIR/accounts.json")
-SPONSOR_KEY=0x$("$BIN" keys unsafe-export-eth-key bundler --keyring-backend test --home "$NET_DIR/node0" 2>/dev/null)
+USDC="${USDC:-$(jq -r .tusdc "$NET_DIR/accounts.json")}"
+SPONSOR_KEY="${SPONSOR_KEY:-0x$("$BIN" keys unsafe-export-eth-key bundler --keyring-backend test --home "$NET_DIR/node0" 2>/dev/null)}"
+BUNDLER_HEX="${BUNDLER_HEX:-$(jq -r .bundler_hex "$NET_DIR/accounts.json")}"
 mkdir -p "$OUT"
 
 height() { curl -s "$COMET/status" | jq -r .result.sync_info.latest_block_height; }
@@ -52,7 +56,7 @@ for r in "${RUNS[@]}"; do
   # objective view of the same window, read back from the chain; the lane
   # share is recomputed per block from the signers of the sponsored sender
   w=$(python3 "$ROOT/scripts/bench/chain-window.py" "$a" "$(($(height) - 1))" \
-        http://127.0.0.1:8545 "$COMET" "$(jq -r .bundler_hex "$NET_DIR/accounts.json")")
+        "$EVM" "$COMET" "$BUNDLER_HEX")
   jq --argjson w "$w" '. + {chain_window: $w}' "$f" >"$f.tmp" && mv "$f.tmp" "$f"
   jq -c '{scenario, target_rate_tps, onchain_tps_sustained, inclusion_rate, reverted_onchain, max_sponsored_gas_share,
           chain: (.chain_window | {sustained_tps, peak_block, peak_gas_used_ratio, peak_gas_reserved_ratio, max_sponsored_gas_share})}' "$f" >&2
@@ -63,11 +67,11 @@ S1=$(supply_at "$H1")
 
 # Fees in blocks [H0, H1-1] are burned by the begin-blockers of [H0+1, H1],
 # i.e. exactly the window between the two supply snapshots.
-python3 - "$H0" "$H1" "$S0" "$S1" "$OUT/$PREFIX-burn-conservation.json" <<'EOF'
+python3 - "$H0" "$H1" "$S0" "$S1" "$OUT/$PREFIX-burn-conservation.json" "$EVM" <<'EOF'
 import json, sys, urllib.request
-h0, h1, s0, s1, out = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+h0, h1, s0, s1, out, evm = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6]
 def rpc(method, params):
-    req = urllib.request.Request("http://127.0.0.1:8545", json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(), {"content-type": "application/json"})
+    req = urllib.request.Request(evm, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(), {"content-type": "application/json"})
     return json.load(urllib.request.urlopen(req))["result"]
 fees = txs = 0
 for h in range(h0, h1):

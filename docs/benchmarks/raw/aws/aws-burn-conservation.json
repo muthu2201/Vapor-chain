@@ -1,0 +1,10 @@
+{
+  "from_height": 282,
+  "to_height": 630,
+  "evm_txs": 61469,
+  "gas_fees_paid_acredit": "7413912995319473000",
+  "supply_before": "123419999999200000000000000",
+  "supply_after": "123419992585287004680527000",
+  "supply_burned_acredit": "7413912995319473000",
+  "burned_equals_fees": true
+}

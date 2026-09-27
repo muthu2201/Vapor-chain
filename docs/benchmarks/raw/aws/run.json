@@ -1,0 +1,27 @@
+{
+  "run": "20260927-110956",
+  "instance_type": "m7i-flex.large",
+  "chain_id": "vapor-aws-1",
+  "machines": {
+    "val0-mumbai": {
+      "region": "ap-south-1",
+      "launched": "2026-09-27T11:10:29+00:00"
+    },
+    "val1-singapore": {
+      "region": "ap-southeast-1",
+      "launched": "2026-09-27T11:10:33+00:00"
+    },
+    "val2-frankfurt": {
+      "region": "eu-central-1",
+      "launched": "2026-09-27T11:10:37+00:00"
+    },
+    "val3-virginia": {
+      "region": "us-east-1",
+      "launched": "2026-09-27T11:10:40+00:00"
+    },
+    "loadgen-mumbai": {
+      "region": "ap-south-1",
+      "launched": "2026-09-27T11:10:44+00:00"
+    }
+  }
+}

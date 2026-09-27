@@ -95,6 +95,10 @@ Production-ready **testnet** engineering, pre-audit. Highlights:
 - Stress-tested to a ~215 tps transfer knee with graceful backpressure; a
   consensus liveness bug was found under load and fixed
   ([results](./docs/benchmarks/results.md)).
+- Benchmarked across four continents (Mumbai, Singapore, Frankfurt, Virginia):
+  ~1.2 s blocks, 1.3 s median finality for transfers, 437 tps with every
+  transaction included, zero extra consensus rounds up to 500 tps
+  ([multi-region](./docs/benchmarks/multi-region.md)).
 - Adversarial testing of the precompile, allowances, credits, sponsor policy,
   paymaster and services ([red team](./docs/security/red-team.md)).
 

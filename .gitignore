@@ -32,3 +32,8 @@ services/bundler/node_modules/
 next-env.d.ts
 test-results/
 playwright-report/
+
+# multi-region benchmark state (holds presigned URLs)
+.aws-bench/
+__pycache__/
+*.pyc
