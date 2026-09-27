@@ -27,11 +27,13 @@ log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 height() { curl -s -m 5 "$1/status" | jq -r .result.sync_info.latest_block_height 2>/dev/null || echo 0; }
 
 log "waiting for ${#IPS[@]} validators: ${VALS}"
-for _ in $(seq 1 360); do
+for _ in $(seq 1 180); do
   ok=0
   for ip in "${IPS[@]}"; do h=$(height "http://$ip:26657"); [[ $h =~ ^[0-9]+$ ]] && ((h >= 5)) && ok=$((ok + 1)); done
   ((ok == ${#IPS[@]})) && break
-  sleep 5
+  hs=""; for ip in "${IPS[@]}"; do hs+="$(height "http://$ip:26657") "; done
+  log "waiting: heights [ $hs]"
+  sleep 10
 done
 ((ok == ${#IPS[@]})) || { log "validators not up ($ok/${#IPS[@]})"; exit 1; }
 for i in "${!IPS[@]}"; do log "${NAMES[$i]} ${IPS[$i]} height=$(height "http://${IPS[$i]}:26657")"; done

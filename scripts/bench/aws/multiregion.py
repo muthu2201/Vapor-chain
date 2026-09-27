@@ -152,7 +152,8 @@ def cmd_up():
                   NODE_URL=presign(b, f"nodes/{name}.tgz", "GET"),
                   STATUS_PUT=presign(b, f"out/{name}/status.json", "PUT"),
                   LOG_PUT=presign(b, f"out/{name}/node.log.gz", "PUT"),
-                  BOOT_PUT=presign(b, f"out/{name}/boot.log", "PUT"))
+                  BOOT_PUT=presign(b, f"out/{name}/boot.log", "PUT"),
+                  CHAIN_ID=CHAIN_ID)
         launch(name, region, ud)
     ud = fill("loadgen-boot.sh",
               BUNDLE_URL=presign(b, "loadgen/bundle.tgz", "GET"),
