@@ -1,0 +1,1 @@
+{"val0-mumbai": {"ip": "3.110.159.204", "min_ms": 0.5, "p50_ms": 0.8, "max_ms": 1.4}, "val1-singapore": {"ip": "54.169.188.196", "min_ms": 60.7, "p50_ms": 61.8, "max_ms": 65.0}, "val2-frankfurt": {"ip": "52.28.0.154", "min_ms": 125.4, "p50_ms": 127.2, "max_ms": 130.4}, "val3-virginia": {"ip": "100.27.194.221", "min_ms": 184.3, "p50_ms": 185.1, "max_ms": 203.5}}

@@ -1,0 +1,97 @@
+{
+  "scenario": "erc20",
+  "duration_sec": 30.201534552,
+  "target_rate_tps": 300,
+  "sent": 9000,
+  "accepted_by_mempool": 9000,
+  "rejected_by_mempool": 0,
+  "reject_reasons": {},
+  "included_onchain": 9000,
+  "reverted_onchain": 0,
+  "inclusion_rate": 1,
+  "onchain_tps": 288.44735136346384,
+  "onchain_tps_sustained": 239.82152604181067,
+  "inclusion_span_sec": 37.527907309,
+  "latency_ms": {
+    "max": 7684,
+    "p50": 4100,
+    "p95": 6724,
+    "p99": 7331
+  },
+  "blocks_observed": 30,
+  "block_time_ms": {
+    "max": 1509,
+    "p50": 1303,
+    "p95": 1409
+  },
+  "max_tx_per_block": 333,
+  "block_gas_utilization": {
+    "max": 0.4995,
+    "p50": 0.4995
+  },
+  "max_sponsored_gas_share": 0,
+  "chain_window": {
+    "from_height": 343,
+    "to_height": 376,
+    "blocks": 34,
+    "nonempty_blocks": 29,
+    "evm_txs": 9000,
+    "span_sec": 40.625,
+    "sustained_tps": 221.5,
+    "peak_block": {
+      "height": 347,
+      "txs": 333,
+      "block_time_ms": 1410
+    },
+    "peak_gas_used_ratio": 0.4995,
+    "peak_gas_reserved_ratio": 0.999,
+    "gas_used_per_tx": 60000,
+    "gas_reserved_per_tx": 120000,
+    "sponsored_txs": 0,
+    "max_sponsored_gas_share": 0.0
+  },
+  "block_times": {
+    "from_height": 343,
+    "to_height": 376,
+    "blocks": 34,
+    "interval_all": {
+      "n": 34,
+      "mean_ms": 1303,
+      "p50_ms": 1291,
+      "p95_ms": 1410,
+      "p99_ms": 1509,
+      "max_ms": 1509,
+      "min_ms": 1195
+    },
+    "interval_empty_blocks": {
+      "n": 5,
+      "mean_ms": 1234,
+      "p50_ms": 1244,
+      "p95_ms": 1263,
+      "p99_ms": 1263,
+      "max_ms": 1263,
+      "min_ms": 1199
+    },
+    "interval_nonempty_blocks": {
+      "n": 29,
+      "mean_ms": 1315,
+      "p50_ms": 1304,
+      "p95_ms": 1476,
+      "p99_ms": 1509,
+      "max_ms": 1509,
+      "min_ms": 1195
+    },
+    "blocks_over_1s": 34,
+    "blocks_over_2s": 0,
+    "blocks_over_5s": 0,
+    "multi_round_heights": 0,
+    "max_commit_round": 0,
+    "multi_round_examples": [],
+    "blocks_proposed": {
+      "4EE1E4C4682EB47C85E3BA03FA2247DC0BE2B958": 8,
+      "5A06CE1829F3B131C15DC295579524C58AB78224": 8,
+      "877ED3C34480E22046E3EC2DCF9AC95946691595": 9,
+      "C4790C3F087E5C0274CBBBC492FDA9D9FC887669": 9
+    }
+  }
+}

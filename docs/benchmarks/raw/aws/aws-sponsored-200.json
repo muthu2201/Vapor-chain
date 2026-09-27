@@ -1,0 +1,97 @@
+{
+  "scenario": "sponsored",
+  "duration_sec": 30.176311815,
+  "target_rate_tps": 200,
+  "sent": 6000,
+  "accepted_by_mempool": 6000,
+  "rejected_by_mempool": 0,
+  "reject_reasons": {},
+  "included_onchain": 5273,
+  "reverted_onchain": 0,
+  "inclusion_rate": 0.8788333333333334,
+  "onchain_tps": 169.13482362153493,
+  "onchain_tps_sustained": 70.80067779084249,
+  "inclusion_span_sec": 74.476688141,
+  "latency_ms": {
+    "max": 52101,
+    "p50": 1845,
+    "p95": 46431,
+    "p99": 51139
+  },
+  "blocks_observed": 59,
+  "block_time_ms": {
+    "max": 1471,
+    "p50": 1293,
+    "p95": 1400
+  },
+  "max_tx_per_block": 207,
+  "block_gas_utilization": {
+    "max": 0.337675,
+    "p50": 0.25
+  },
+  "max_sponsored_gas_share": 0.5,
+  "chain_window": {
+    "from_height": 476,
+    "to_height": 538,
+    "blocks": 63,
+    "nonempty_blocks": 61,
+    "evm_txs": 5393,
+    "span_sec": 81.044,
+    "sustained_tps": 66.5,
+    "peak_block": {
+      "height": 495,
+      "txs": 207,
+      "block_time_ms": 1334
+    },
+    "peak_gas_used_ratio": 0.3377,
+    "peak_gas_reserved_ratio": 0.5877,
+    "gas_used_per_tx": 123249,
+    "gas_reserved_per_tx": 234875,
+    "sponsored_txs": 2408,
+    "max_sponsored_gas_share": 0.5
+  },
+  "block_times": {
+    "from_height": 476,
+    "to_height": 538,
+    "blocks": 63,
+    "interval_all": {
+      "n": 63,
+      "mean_ms": 1286,
+      "p50_ms": 1283,
+      "p95_ms": 1401,
+      "p99_ms": 1441,
+      "max_ms": 1471,
+      "min_ms": 1150
+    },
+    "interval_empty_blocks": {
+      "n": 2,
+      "mean_ms": 1207,
+      "p50_ms": 1189,
+      "p95_ms": 1225,
+      "p99_ms": 1225,
+      "max_ms": 1225,
+      "min_ms": 1189
+    },
+    "interval_nonempty_blocks": {
+      "n": 61,
+      "mean_ms": 1289,
+      "p50_ms": 1293,
+      "p95_ms": 1401,
+      "p99_ms": 1441,
+      "max_ms": 1471,
+      "min_ms": 1150
+    },
+    "blocks_over_1s": 63,
+    "blocks_over_2s": 0,
+    "blocks_over_5s": 0,
+    "multi_round_heights": 0,
+    "max_commit_round": 0,
+    "multi_round_examples": [],
+    "blocks_proposed": {
+      "4EE1E4C4682EB47C85E3BA03FA2247DC0BE2B958": 16,
+      "5A06CE1829F3B131C15DC295579524C58AB78224": 16,
+      "877ED3C34480E22046E3EC2DCF9AC95946691595": 15,
+      "C4790C3F087E5C0274CBBBC492FDA9D9FC887669": 16
+    }
+  }
+}

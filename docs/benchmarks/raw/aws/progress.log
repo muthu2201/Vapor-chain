@@ -1,0 +1,48 @@
+[11:11:25] waiting for 4 validators: val0-mumbai=3.110.159.204 val1-singapore=54.169.188.196 val2-frankfurt=52.28.0.154 val3-virginia=100.27.194.221
+[11:11:27] waiting: heights [ 5 5 5 5 ]
+[11:11:38] val0-mumbai 3.110.159.204 height=14
+[11:11:38] val1-singapore 54.169.188.196 height=14
+[11:11:38] val2-frankfurt 52.28.0.154 height=14
+[11:11:38] val3-virginia 100.27.194.221 height=14
+[11:12:02] rtt from loadgen: {"val0-mumbai": {"ip": "3.110.159.204", "min_ms": 0.5, "p50_ms": 0.8, "max_ms": 1.4}, "val1-singapore": {"ip": "54.169.188.196", "min_ms": 60.7, "p50_ms": 61.8, "max_ms": 65.0}, "val2-frankfurt": {"ip": "52.28.0.154", "min_ms": 125.4, "p50_ms": 127.2, "max_ms": 130.4}, "val3-virginia": {"ip": "100.27.194.221", "min_ms": 184.3, "p50_ms": 185.1, "max_ms": 203.5}}
+[11:12:02] idle baseline 300s from height 33
+[11:17:02] idle: {"blocks":245,"interval_all":{"n":245,"mean_ms":1223,"p50_ms":1222,"p95_ms":1302,"p99_ms":1310,"max_ms":1315,"min_ms":1114},"multi_round_heights":0,"max_commit_round":0}
+[11:17:02] campaign start height=279 runs=default
+campaign start height=282 acredit_supply=123419999999200000000000000
+== transfer @ 200 tps
+loadgen: scenario=transfer accounts=200 rate=200/s duration=30s endpoints=4 chain=779700 start=282
+{"scenario":"transfer","target_rate_tps":200,"onchain_tps_sustained":187.1177817463459,"inclusion_rate":1,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":170.5,"peak_block":{"height":286,"txs":298,"block_time_ms":1325},"peak_gas_used_ratio":0.1565,"peak_gas_reserved_ratio":0.1565,"max_sponsored_gas_share":0.0}}
+== transfer @ 500 tps
+loadgen: scenario=transfer accounts=200 rate=500/s duration=30s endpoints=4 chain=779700 start=313
+{"scenario":"transfer","target_rate_tps":500,"onchain_tps_sustained":471.0761465715849,"inclusion_rate":1,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":436.6,"peak_block":{"height":333,"txs":790,"block_time_ms":1374},"peak_gas_used_ratio":0.4148,"peak_gas_reserved_ratio":0.4148,"max_sponsored_gas_share":0.0}}
+== erc20 @ 300 tps
+loadgen: scenario=erc20 accounts=200 rate=300/s duration=30s endpoints=4 chain=779700 start=343
+{"scenario":"erc20","target_rate_tps":300,"onchain_tps_sustained":239.82152604181067,"inclusion_rate":1,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":221.5,"peak_block":{"height":347,"txs":333,"block_time_ms":1410},"peak_gas_used_ratio":0.4995,"peak_gas_reserved_ratio":0.999,"max_sponsored_gas_share":0.0}}
+== settle @ 300 tps
+loadgen: scenario=settle accounts=200 rate=300/s duration=30s endpoints=4 chain=779700 start=378
+{"scenario":"settle","target_rate_tps":300,"onchain_tps_sustained":115.18839607641499,"inclusion_rate":0.9513333333333334,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":111.2,"peak_block":{"height":381,"txs":160,"block_time_ms":1355},"peak_gas_used_ratio":0.5,"peak_gas_reserved_ratio":1.0,"max_sponsored_gas_share":0.0}}
+== mixed @ 300 tps
+loadgen: scenario=mixed accounts=200 rate=300/s duration=30s endpoints=4 chain=779700 start=439
+{"scenario":"mixed","target_rate_tps":300,"onchain_tps_sustained":214.9820910012999,"inclusion_rate":1,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":205.1,"peak_block":{"height":447,"txs":311,"block_time_ms":1406},"peak_gas_used_ratio":0.5281,"peak_gas_reserved_ratio":0.9999,"max_sponsored_gas_share":0.0}}
+== sponsored @ 200 tps
+loadgen: scenario=sponsored accounts=201 rate=200/s duration=30s endpoints=4 chain=779700 start=476
+{"scenario":"sponsored","target_rate_tps":200,"onchain_tps_sustained":70.80067779084249,"inclusion_rate":0.8788333333333334,"reverted_onchain":0,"max_sponsored_gas_share":0.5,"chain":{"sustained_tps":66.5,"peak_block":{"height":495,"txs":207,"block_time_ms":1334},"peak_gas_used_ratio":0.3377,"peak_gas_reserved_ratio":0.5877,"max_sponsored_gas_share":0.5}}
+== lowfee @ 300 tps
+loadgen: scenario=lowfee accounts=200 rate=300/s duration=30s endpoints=4 chain=779700 start=539
+{"scenario":"lowfee","target_rate_tps":300,"onchain_tps_sustained":0,"inclusion_rate":0,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":29.5,"peak_block":{"height":539,"txs":40,"block_time_ms":1305},"peak_gas_used_ratio":0.25,"peak_gas_reserved_ratio":0.5,"max_sponsored_gas_share":0.5}}
+== transfer @ 1000 tps
+loadgen: scenario=transfer accounts=200 rate=1000/s duration=30s endpoints=4 chain=779700 start=571
+{"scenario":"transfer","target_rate_tps":1000,"onchain_tps_sustained":443.8784056716211,"inclusion_rate":0.28102786465737845,"reverted_onchain":0,"max_sponsored_gas_share":0,"chain":{"sustained_tps":377.4,"peak_block":{"height":576,"txs":1904,"block_time_ms":5884},"peak_gas_used_ratio":0.9996,"peak_gas_reserved_ratio":0.9996,"max_sponsored_gas_share":0.0}}
+{"from_height": 282, "to_height": 630, "evm_txs": 61469, "gas_fees_paid_acredit": "7413912995319473000", "supply_before": "123419999999200000000000000", "supply_after": "123419992585287004680527000", "supply_burned_acredit": "7413912995319473000", "burned_equals_fees": true}
+[11:24:51] campaign end height=634 (exit 0)
+[11:24:51] aws-erc20-300.json: {"scenario":"erc20","target_rate_tps":300,"tps":221.5,"fin_p50":4100,"fin_p95":6724,"bt_p50":1291,"bt_p95":1410,"bt_max":1509,"multi_round":0}
+[11:24:52] aws-lowfee-300.json: {"scenario":"lowfee","target_rate_tps":300,"tps":29.5,"fin_p50":0,"fin_p95":0,"bt_p50":1251,"bt_p95":1321,"bt_max":1350,"multi_round":0}
+[11:24:52] aws-mixed-300.json: {"scenario":"mixed","target_rate_tps":300,"tps":205.1,"fin_p50":6097,"fin_p95":10798,"bt_p50":1301,"bt_p95":1477,"bt_max":1583,"multi_round":0}
+[11:24:52] aws-settle-300.json: {"scenario":"settle","target_rate_tps":300,"tps":111.2,"fin_p50":21018,"fin_p95":42989,"bt_p50":1331,"bt_p95":1529,"bt_max":1718,"multi_round":0}
+[11:24:52] aws-sponsored-200.json: {"scenario":"sponsored","target_rate_tps":200,"tps":66.5,"fin_p50":1845,"fin_p95":46431,"bt_p50":1283,"bt_p95":1401,"bt_max":1471,"multi_round":0}
+[11:24:53] aws-transfer-1000.json: {"scenario":"transfer","target_rate_tps":1000,"tps":377.4,"fin_p50":5513,"fin_p95":11839,"bt_p50":1246,"bt_p95":2051,"bt_max":5884,"multi_round":2}
+[11:24:53] aws-transfer-200.json: {"scenario":"transfer","target_rate_tps":200,"tps":170.5,"fin_p50":1336,"fin_p95":2040,"bt_p50":1296,"bt_p95":1387,"bt_max":1479,"multi_round":0}
+[11:24:53] aws-transfer-500.json: {"scenario":"transfer","target_rate_tps":500,"tps":436.6,"fin_p50":1360,"fin_p95":2136,"bt_p50":1324,"bt_p95":1403,"bt_max":1485,"multi_round":0}
+[11:24:55] final sync: [{"node":"val0-mumbai","height":"636","catching_up":false},{"node":"val1-singapore","height":"637","catching_up":false},{"node":"val2-frankfurt","height":"637","catching_up":false},{"node":"val3-virginia","height":"637","catching_up":false}]
+[11:24:55] DONE rc=0
+CAMPAIGN_EXIT=0

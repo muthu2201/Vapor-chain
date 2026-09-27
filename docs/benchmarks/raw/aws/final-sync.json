@@ -1,0 +1,22 @@
+[
+  {
+    "node": "val0-mumbai",
+    "height": "636",
+    "catching_up": false
+  },
+  {
+    "node": "val1-singapore",
+    "height": "637",
+    "catching_up": false
+  },
+  {
+    "node": "val2-frankfurt",
+    "height": "637",
+    "catching_up": false
+  },
+  {
+    "node": "val3-virginia",
+    "height": "637",
+    "catching_up": false
+  }
+]
