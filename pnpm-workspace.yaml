@@ -5,3 +5,5 @@
 packages:
   - packages/*
   - apps/*
+  # the simulator game is an Expo app with its own npm lockfile (built by EAS)
+  - '!apps/game'

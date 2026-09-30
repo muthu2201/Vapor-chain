@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "VaporChain Simulator",
+    "slug": "vaporchain-simulator",
+    "description": "Learn how VaporChain works by running it: build blocks, stop spam and try to steal free gas. A simplified simulation; nothing in it has value.",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#EEF2F0",
+    "primaryColor": "#176A6F",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#EEF2F0",
+      "dark": {
+        "image": "./assets/splash-icon.png",
+        "backgroundColor": "#0B1517"
+      }
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.github.muthu2201.vaporsim"
+    },
+    "android": {
+      "package": "io.github.muthu2201.vaporsim",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#176A6F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "name": "VaporChain Simulator",
+      "shortName": "VaporSim",
+      "favicon": "./assets/favicon.png",
+      "themeColor": "#176A6F",
+      "backgroundColor": "#EEF2F0",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/Vapor-chain/play"
+    }
+  }
+}
