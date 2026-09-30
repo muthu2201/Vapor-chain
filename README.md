@@ -29,6 +29,7 @@ signature — no seed phrase, no gas token, instant finality.
 | `services/` | sponsor (ERC-7677), Alto bundler, indexer (Postgres + Parquet) |
 | `packages/sdk`, `packages/react` | TypeScript SDK and React hooks + embedded wallet |
 | `apps/web` | Next.js 16 reference app (shop, wallet, launchpad, dashboard) |
+| `apps/game` | VaporChain Simulator: the chain's rules as a short game (Expo; [web](https://muthu2201.github.io/Vapor-chain/play/) and Android) |
 | `deploy/` | Dockerfiles, docker-compose, systemd/Cosmovisor, Prometheus alerts |
 | `scripts/` | localnet, testnet genesis builder, provenance scan |
 | `docs/` | architecture, security, benchmarks, SDK guides |

@@ -17,6 +17,7 @@
   ],
   "exclude": [
     "^contracts/lib/",
+    "^docs/play/_expo/",
     "(^|/)node_modules/",
     "\\.pb(\\.gw)?\\.go$",
     "^\\.github/(ISSUE_TEMPLATE/|PULL_REQUEST_TEMPLATE|CODEOWNERS)",
